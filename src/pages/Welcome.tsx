@@ -4,6 +4,10 @@ import { Link } from "react-router-dom";
 import heroImage from "@/assets/hero-girl-curls.jpg";
 import motherDaughterImage from "@/assets/mother-daughter-styling.jpg";
 import diverseChildrenImage from "@/assets/diverse-children-hair.jpg";
+import stylistBraidingSalon from "@/assets/stylist-braiding-salon.jpg";
+import momBraidingHome from "@/assets/mom-braiding-home.jpg";
+import professionalStylingCurls from "@/assets/professional-styling-curls.jpg";
+import momTeachingHairCare from "@/assets/mom-teaching-hair-care.jpg";
 
 const Welcome = () => {
   return (
@@ -33,7 +37,7 @@ const Welcome = () => {
               Find the Perfect Hair Stylist for Your Child
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-8">
-              Connect with culturally competent stylists who specialize in mixed and Black children's hair textures. Find trusted professionals who understand and celebrate your child's unique beauty.
+              Connect with culturally competent stylists who specialize in textured hair. Find trusted professionals who celebrate your child's unique beauty.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link to="/signup?role=parent">
@@ -71,7 +75,7 @@ const Welcome = () => {
               Culturally Competent Care
             </h3>
             <p className="text-muted-foreground">
-              Find stylists who understand and specialize in mixed-texture hair care with expertise in protective styling
+              Stylists who specialize in textured hair and protective styling
             </p>
           </div>
 
@@ -83,7 +87,7 @@ const Welcome = () => {
               Safe & Verified
             </h3>
             <p className="text-muted-foreground">
-              All stylists are verified with identity checks and in-home appointment safety protocols
+              Verified stylists with identity checks and safety protocols
             </p>
           </div>
 
@@ -95,7 +99,7 @@ const Welcome = () => {
               Community Trusted
             </h3>
             <p className="text-muted-foreground">
-              Read reviews from other parents and see real portfolios of work before booking
+              Reviews from parents and real portfolios before you book
             </p>
           </div>
         </div>
@@ -103,24 +107,38 @@ const Welcome = () => {
 
       {/* Community Section */}
       <section className="container mx-auto px-4 py-16">
-        <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
-          <div className="order-2 md:order-1 animate-fade-in">
-            <img
-              src={motherDaughterImage}
-              alt="Mother styling her daughter's natural hair with love and care"
-              className="w-full h-auto rounded-2xl shadow-medium"
-            />
-          </div>
-          <div className="order-1 md:order-2 animate-fade-in" style={{ animationDelay: "0.1s" }}>
-            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-foreground">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">
               Built for Parents Who Care
             </h2>
-            <p className="text-lg text-muted-foreground mb-6">
-              We understand the journey of finding the right stylist for your child's unique hair texture. Whether you're a white mom navigating mixed-texture hair or seeking culturally competent care, we're here to help.
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+              Finding the right stylist for your child's unique hair texture is important. We connect you with verified professionals who specialize in protective styling and creating positive experiences.
             </p>
-            <p className="text-lg text-muted-foreground">
-              Our platform connects you with verified stylists who specialize in protective styling, gentle techniques, and creating positive experiences for children.
-            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="animate-fade-in">
+              <img
+                src={momBraidingHome}
+                alt="Mother braiding daughter's hair at home"
+                className="w-full h-64 object-cover rounded-2xl shadow-medium"
+              />
+            </div>
+            <div className="animate-fade-in" style={{ animationDelay: "0.1s" }}>
+              <img
+                src={stylistBraidingSalon}
+                alt="Professional stylist braiding in salon"
+                className="w-full h-64 object-cover rounded-2xl shadow-medium"
+              />
+            </div>
+            <div className="animate-fade-in" style={{ animationDelay: "0.2s" }}>
+              <img
+                src={professionalStylingCurls}
+                alt="Professional styling natural curls"
+                className="w-full h-64 object-cover rounded-2xl shadow-medium"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -134,29 +152,41 @@ const Welcome = () => {
                 Celebrating Every Texture
               </h2>
               <p className="text-lg text-muted-foreground mb-6">
-                From loose waves to tight coils, every hair texture is beautiful and deserves specialized care. Our stylists are trained in working with 2A through 4C hair types and mixed textures.
+                From loose waves to tight coils, every texture deserves specialized care. Stylists trained in 2A-4C hair types and mixed textures.
               </p>
               <ul className="space-y-3 text-muted-foreground">
                 <li className="flex items-start gap-3">
                   <Heart className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
-                  <span>Specialists in protective styling and gentle techniques</span>
+                  <span>Protective styling specialists</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <Heart className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
-                  <span>Patient, kid-friendly professionals</span>
+                  <span>Patient, kid-friendly approach</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <Heart className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
-                  <span>Education on proper hair care and maintenance</span>
+                  <span>Hair care education included</span>
                 </li>
               </ul>
             </div>
             <div className="animate-fade-in" style={{ animationDelay: "0.2s" }}>
-              <img
-                src={diverseChildrenImage}
-                alt="Three children with different natural hair textures smiling together"
-                className="w-full h-auto rounded-2xl shadow-medium"
-              />
+              <div className="grid grid-cols-2 gap-4">
+                <img
+                  src={momTeachingHairCare}
+                  alt="Mom teaching daughter hair care"
+                  className="w-full h-48 object-cover rounded-xl shadow-medium"
+                />
+                <img
+                  src={diverseChildrenImage}
+                  alt="Children with different hair textures"
+                  className="w-full h-48 object-cover rounded-xl shadow-medium"
+                />
+                <img
+                  src={motherDaughterImage}
+                  alt="Mother styling daughter's hair"
+                  className="w-full h-48 object-cover rounded-xl shadow-medium col-span-2"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -169,7 +199,7 @@ const Welcome = () => {
             Ready to Get Started?
           </h2>
           <p className="text-xl mb-8 text-primary-foreground/90 max-w-2xl mx-auto">
-            Join thousands of parents who have found trusted stylists for their children
+            Join parents who have found trusted stylists for their children
           </p>
           <Link to="/signup?role=parent">
             <Button size="lg" variant="secondary" className="shadow-medium">
