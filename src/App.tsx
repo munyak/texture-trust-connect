@@ -8,6 +8,7 @@ import Signup from "./pages/Signup";
 import Login from "./pages/Login";
 import SearchStylists from "./pages/SearchStylists";
 import ParentOnboarding from "./pages/onboarding/ParentOnboarding";
+import StylistOnboarding from "./pages/onboarding/StylistOnboarding";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -24,6 +25,7 @@ const App = () => (
           <Route path="/login" element={<Login />} />
           <Route path="/search" element={<SearchStylists />} />
           <Route path="/onboarding/parent" element={<ParentOnboarding />} />
+          <Route path="/onboarding/stylist" element={<StylistOnboarding />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
