@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Send, Bot, User } from "lucide-react";
+import { Send, Sparkles, Heart } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 
@@ -166,7 +166,7 @@ export const HairCareChat = () => {
       <ScrollArea className="flex-1 p-4" ref={scrollRef}>
         {messages.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground">
-            <Bot className="h-12 w-12 mb-4 text-primary" />
+            <Sparkles className="h-12 w-12 mb-4 text-primary" />
             <p className="text-lg font-semibold mb-2">Ask me anything about hair care!</p>
             <p className="text-sm max-w-md">
               I can help with hair types, product recommendations, styling tips, detangling methods, and more.
@@ -183,8 +183,8 @@ export const HairCareChat = () => {
                 )}
               >
                 {message.role === "assistant" && (
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Bot className="h-5 w-5 text-primary" />
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-warm flex items-center justify-center shadow-soft">
+                    <Sparkles className="h-5 w-5 text-primary-foreground" />
                   </div>
                 )}
                 <div
@@ -198,16 +198,16 @@ export const HairCareChat = () => {
                   <p className="text-sm whitespace-pre-wrap">{message.content}</p>
                 </div>
                 {message.role === "user" && (
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary flex items-center justify-center">
-                    <User className="h-5 w-5 text-primary-foreground" />
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Heart className="h-5 w-5 text-primary" />
                   </div>
                 )}
               </div>
             ))}
             {isLoading && (
               <div className="flex gap-3 justify-start">
-                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
-                  <Bot className="h-5 w-5 text-primary" />
+                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-warm flex items-center justify-center shadow-soft">
+                  <Sparkles className="h-5 w-5 text-primary-foreground" />
                 </div>
                 <div className="max-w-[80%] rounded-lg px-4 py-2 bg-muted">
                   <div className="flex gap-1">
