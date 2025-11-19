@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import logoImage from "@/assets/hairconnect-logo.png";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -20,15 +21,36 @@ const Login = () => {
     setIsLoading(true);
 
     try {
-      const { error } = await supabase.auth.signInWithPassword({
+      const { data: authData, error } = await supabase.auth.signInWithPassword({
         email: formData.email,
         password: formData.password,
       });
 
       if (error) throw error;
+      if (!authData.user) throw new Error("No user data returned");
+
+      // Check user role
+      const { data: roleData, error: roleError } = await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", authData.user.id)
+        .single();
+
+      if (roleError) {
+        console.error("Error fetching role:", roleError);
+        // Default to search if no role found
+        navigate("/search");
+        return;
+      }
 
       toast.success("Welcome back!");
-      navigate("/search");
+      
+      // Redirect based on role
+      if (roleData.role === "stylist") {
+        navigate("/dashboard/stylist");
+      } else {
+        navigate("/search");
+      }
     } catch (error: any) {
       toast.error(error.message || "Failed to sign in");
     } finally {
@@ -40,8 +62,8 @@ const Login = () => {
     <div className="min-h-screen bg-gradient-subtle flex items-center justify-center p-4">
       <Card className="w-full max-w-md shadow-medium animate-fade-in">
         <CardHeader className="text-center">
-          <Link to="/" className="text-3xl font-bold bg-gradient-warm bg-clip-text text-transparent mx-auto mb-2 inline-block">
-            HairConnect
+          <Link to="/">
+            <img src={logoImage} alt="HairConnect" className="h-16 mx-auto mb-4" />
           </Link>
           <CardTitle>Welcome Back</CardTitle>
           <CardDescription>Sign in to your account</CardDescription>
@@ -79,8 +101,12 @@ const Login = () => {
 
           <p className="text-center text-sm text-muted-foreground mt-4">
             Don't have an account?{" "}
-            <Link to="/signup" className="text-primary hover:underline">
-              Sign up
+            <Link to="/signup/parent" className="text-primary hover:underline">
+              Sign up as parent
+            </Link>
+            {" or "}
+            <Link to="/signup/stylist" className="text-primary hover:underline">
+              Sign up as stylist
             </Link>
           </p>
         </CardContent>

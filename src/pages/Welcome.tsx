@@ -50,12 +50,12 @@ const Welcome = () => {
               Connect with culturally competent stylists who specialize in textured hair. Find trusted professionals who celebrate your child's unique beauty.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link to="/signup?role=parent">
+              <Link to="/signup/parent">
                 <Button size="lg" className="shadow-glow">
                   Find a Stylist
                 </Button>
               </Link>
-              <Link to="/signup?role=stylist">
+              <Link to="/signup/stylist">
                 <Button size="lg" variant="outline">
                   Join as a Stylist
                 </Button>
