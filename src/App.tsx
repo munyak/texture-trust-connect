@@ -7,6 +7,7 @@ import Welcome from "./pages/Welcome";
 import Signup from "./pages/Signup";
 import Login from "./pages/Login";
 import SearchStylists from "./pages/SearchStylists";
+import StylistProfile from "./pages/StylistProfile";
 import ParentOnboarding from "./pages/onboarding/ParentOnboarding";
 import StylistOnboarding from "./pages/onboarding/StylistOnboarding";
 import NotFound from "./pages/NotFound";
@@ -24,6 +25,7 @@ const App = () => (
           <Route path="/signup" element={<Signup />} />
           <Route path="/login" element={<Login />} />
           <Route path="/search" element={<SearchStylists />} />
+          <Route path="/stylist/:id" element={<StylistProfile />} />
           <Route path="/onboarding/parent" element={<ParentOnboarding />} />
           <Route path="/onboarding/stylist" element={<StylistOnboarding />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
