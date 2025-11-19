@@ -10,6 +10,7 @@ import SearchStylists from "./pages/SearchStylists";
 import StylistProfile from "./pages/StylistProfile";
 import ParentOnboarding from "./pages/onboarding/ParentOnboarding";
 import StylistOnboarding from "./pages/onboarding/StylistOnboarding";
+import ParentDashboard from "./pages/ParentDashboard";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -28,6 +29,7 @@ const App = () => (
           <Route path="/stylist/:id" element={<StylistProfile />} />
           <Route path="/onboarding/parent" element={<ParentOnboarding />} />
           <Route path="/onboarding/stylist" element={<StylistOnboarding />} />
+          <Route path="/dashboard" element={<ParentDashboard />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
