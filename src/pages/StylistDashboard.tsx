@@ -7,6 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
+import { BookingDetailsDialog } from "@/components/stylist/BookingDetailsDialog";
 import { 
   Calendar, 
   DollarSign, 
@@ -14,7 +15,8 @@ import {
   Users, 
   LogOut,
   Settings,
-  Image as ImageIcon
+  Image as ImageIcon,
+  Eye
 } from "lucide-react";
 import logoImage from "@/assets/hairconnect-logo.png";
 
@@ -31,14 +33,22 @@ interface Booking {
   id: string;
   appointment_date: string;
   status: string;
-  notes: string;
+  notes: string | null;
   parent: {
     full_name: string;
     email: string;
+    phone?: string;
+  };
+  child: {
+    name: string;
+    age: number;
+    hair_texture: string;
   };
   service: {
     name: string;
+    description?: string;
     price: number;
+    duration_minutes?: number;
   };
 }
 
@@ -48,6 +58,9 @@ const StylistDashboard = () => {
   const [profile, setProfile] = useState<StylistProfile | null>(null);
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isUpdating, setIsUpdating] = useState(false);
 
   useEffect(() => {
     const checkAuth = async () => {
@@ -76,7 +89,7 @@ const StylistDashboard = () => {
         setProfile(profileData);
       }
 
-      // Fetch bookings
+      // Fetch bookings with detailed information
       const { data: bookingsData, error: bookingsError } = await supabase
         .from("bookings")
         .select(`
@@ -84,8 +97,9 @@ const StylistDashboard = () => {
           appointment_date,
           status,
           notes,
-          parent:parent_id (full_name, email),
-          service:service_id (name, price)
+          parent:parent_id (full_name, email, phone),
+          child:child_id (name, age, hair_texture),
+          service:service_id (name, description, price, duration_minutes)
         `)
         .eq("stylist_id", user.id)
         .order("appointment_date", { ascending: true });
@@ -105,6 +119,110 @@ const StylistDashboard = () => {
   const handleSignOut = async () => {
     await supabase.auth.signOut();
     navigate("/");
+  };
+
+  const handleViewDetails = (booking: Booking) => {
+    setSelectedBooking(booking);
+    setIsDialogOpen(true);
+  };
+
+  const handleAcceptBooking = async (bookingId: string) => {
+    setIsUpdating(true);
+    try {
+      const { error } = await supabase
+        .from("bookings")
+        .update({ status: "confirmed" })
+        .eq("id", bookingId);
+
+      if (error) throw error;
+
+      // Update local state
+      setBookings((prev) =>
+        prev.map((b) => (b.id === bookingId ? { ...b, status: "confirmed" } : b))
+      );
+
+      toast({
+        title: "Appointment Accepted",
+        description: "The parent has been notified of your confirmation.",
+      });
+
+      setIsDialogOpen(false);
+    } catch (error: any) {
+      console.error("Error accepting booking:", error);
+      toast({
+        title: "Error",
+        description: "Failed to accept appointment. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsUpdating(false);
+    }
+  };
+
+  const handleDeclineBooking = async (bookingId: string) => {
+    setIsUpdating(true);
+    try {
+      const { error } = await supabase
+        .from("bookings")
+        .update({ status: "cancelled" })
+        .eq("id", bookingId);
+
+      if (error) throw error;
+
+      // Update local state
+      setBookings((prev) =>
+        prev.map((b) => (b.id === bookingId ? { ...b, status: "cancelled" } : b))
+      );
+
+      toast({
+        title: "Appointment Declined",
+        description: "The booking request has been declined.",
+      });
+
+      setIsDialogOpen(false);
+    } catch (error: any) {
+      console.error("Error declining booking:", error);
+      toast({
+        title: "Error",
+        description: "Failed to decline appointment. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsUpdating(false);
+    }
+  };
+
+  const handleCancelBooking = async (bookingId: string) => {
+    setIsUpdating(true);
+    try {
+      const { error } = await supabase
+        .from("bookings")
+        .update({ status: "cancelled" })
+        .eq("id", bookingId);
+
+      if (error) throw error;
+
+      // Update local state
+      setBookings((prev) =>
+        prev.map((b) => (b.id === bookingId ? { ...b, status: "cancelled" } : b))
+      );
+
+      toast({
+        title: "Appointment Cancelled",
+        description: "The appointment has been cancelled.",
+      });
+
+      setIsDialogOpen(false);
+    } catch (error: any) {
+      console.error("Error cancelling booking:", error);
+      toast({
+        title: "Error",
+        description: "Failed to cancel appointment. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsUpdating(false);
+    }
   };
 
   if (isLoading) {
@@ -216,19 +334,29 @@ const StylistDashboard = () => {
                           <div>
                             <p className="font-semibold">{booking.service.name}</p>
                             <p className="text-sm text-muted-foreground">
-                              {booking.parent.full_name}
+                              {booking.parent.full_name} • {booking.child.name}
                             </p>
                           </div>
                           <Badge>{booking.status}</Badge>
                         </div>
                         <Separator className="my-2" />
-                        <div className="text-sm">
-                          <p className="text-muted-foreground">
-                            {new Date(booking.appointment_date).toLocaleString()}
-                          </p>
-                          <p className="font-semibold mt-1">
-                            ${booking.service.price}
-                          </p>
+                        <div className="flex items-center justify-between">
+                          <div className="text-sm">
+                            <p className="text-muted-foreground">
+                              {new Date(booking.appointment_date).toLocaleString()}
+                            </p>
+                            <p className="font-semibold mt-1">
+                              ${booking.service.price}
+                            </p>
+                          </div>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => handleViewDetails(booking)}
+                          >
+                            <Eye className="w-4 h-4 mr-1" />
+                            View
+                          </Button>
                         </div>
                       </div>
                     ))}
@@ -253,7 +381,7 @@ const StylistDashboard = () => {
                           <div>
                             <p className="font-semibold">{booking.service.name}</p>
                             <p className="text-sm text-muted-foreground">
-                              {booking.parent.full_name}
+                              {booking.parent.full_name} • {booking.child.name}
                             </p>
                           </div>
                           <Badge variant="outline">{booking.status}</Badge>
@@ -263,8 +391,28 @@ const StylistDashboard = () => {
                           {new Date(booking.appointment_date).toLocaleString()}
                         </p>
                         <div className="flex gap-2">
-                          <Button size="sm">Accept</Button>
-                          <Button size="sm" variant="outline">Decline</Button>
+                          <Button
+                            size="sm"
+                            onClick={() => handleAcceptBooking(booking.id)}
+                            disabled={isUpdating}
+                          >
+                            Accept
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => handleDeclineBooking(booking.id)}
+                            disabled={isUpdating}
+                          >
+                            Decline
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => handleViewDetails(booking)}
+                          >
+                            <Eye className="w-4 h-4" />
+                          </Button>
                         </div>
                       </div>
                     ))}
@@ -321,6 +469,17 @@ const StylistDashboard = () => {
           </TabsContent>
         </Tabs>
       </div>
+
+      {/* Booking Details Dialog */}
+      <BookingDetailsDialog
+        booking={selectedBooking}
+        open={isDialogOpen}
+        onOpenChange={setIsDialogOpen}
+        onAccept={handleAcceptBooking}
+        onDecline={handleDeclineBooking}
+        onCancel={handleCancelBooking}
+        isLoading={isUpdating}
+      />
     </div>
   );
 };
