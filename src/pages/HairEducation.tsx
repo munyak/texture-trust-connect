@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import logo from "@/assets/hairconnect-logo.png";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -30,8 +31,11 @@ const HairEducation = () => {
         {/* Header */}
         <header className="border-b border-border bg-background/80 backdrop-blur-sm sticky top-0 z-10">
           <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-            <Link to="/" className="text-xl font-bold bg-gradient-warm bg-clip-text text-transparent">
-              HairConnect
+            <Link to="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+              <img src={logo} alt="HairConnect" className="h-12 w-12" />
+              <span className="text-xl font-bold bg-gradient-warm bg-clip-text text-transparent">
+                HairConnect
+              </span>
             </Link>
             <nav className="flex gap-4">
               <Link to="/search">
