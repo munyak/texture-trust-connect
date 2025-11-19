@@ -93,27 +93,52 @@ const StylistDashboard = () => {
       }
 
       // Fetch bookings with detailed information
-      const { data: bookingsData, error: bookingsError } = await supabase
-        .from("bookings")
-        .select(`
-          id,
-          appointment_date,
-          status,
-          notes,
-          parent:parent_id (full_name, email, phone),
-          child:child_id (name, age, hair_texture),
-          service:service_id (name, description, price, duration_minutes)
-        `)
-        .eq("stylist_id", user.id)
-        .order("appointment_date", { ascending: true });
+      const fetchBookings = async () => {
+        const { data: bookingsData, error: bookingsError } = await supabase
+          .from("bookings")
+          .select(`
+            id,
+            appointment_date,
+            status,
+            notes,
+            parent:parent_id (full_name, email, phone),
+            child:child_id (name, age, hair_texture),
+            service:service_id (name, description, price, duration_minutes)
+          `)
+          .eq("stylist_id", user.id)
+          .order("appointment_date", { ascending: true });
 
-      if (bookingsError) {
-        console.error("Error fetching bookings:", bookingsError);
-      } else {
-        setBookings(bookingsData as any);
-      }
+        if (bookingsError) {
+          console.error("Error fetching bookings:", bookingsError);
+        } else {
+          setBookings(bookingsData as any);
+        }
+      };
 
+      await fetchBookings();
       setIsLoading(false);
+
+      // Set up real-time subscription for bookings
+      const channel = supabase
+        .channel('stylist-bookings')
+        .on(
+          'postgres_changes',
+          {
+            event: '*',
+            schema: 'public',
+            table: 'bookings',
+            filter: `stylist_id=eq.${user.id}`,
+          },
+          () => {
+            // Refetch bookings when any change occurs
+            fetchBookings();
+          }
+        )
+        .subscribe();
+
+      return () => {
+        supabase.removeChannel(channel);
+      };
     };
 
     checkAuth();
