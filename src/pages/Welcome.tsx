@@ -18,9 +18,9 @@ const Welcome = () => {
       {/* Header */}
       <header className="border-b border-border bg-background/80 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-          <div className="text-2xl font-bold bg-gradient-warm bg-clip-text text-transparent">
+          <Link to="/" className="text-2xl font-bold bg-gradient-warm bg-clip-text text-transparent hover:opacity-80 transition-opacity">
             HairConnect
-          </div>
+          </Link>
           <nav className="flex items-center gap-4">
             <Link to="/education">
               <Button variant="ghost">Hair Care Tips</Button>

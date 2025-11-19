@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -51,7 +51,9 @@ const ParentDashboard = () => {
     <div className="min-h-screen bg-background">
       <header className="border-b">
         <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-          <h1 className="text-2xl font-bold">Parent Dashboard</h1>
+          <Link to="/" className="text-2xl font-bold bg-gradient-warm bg-clip-text text-transparent hover:opacity-80 transition-opacity">
+            HairConnect
+          </Link>
           <div className="flex gap-2">
             <Button variant="outline" onClick={() => navigate("/search")}>
               Find Stylists

@@ -72,9 +72,9 @@ const StylistProfile = () => {
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Search</span>
           </Link>
-          <div className="text-xl font-bold bg-gradient-warm bg-clip-text text-transparent">
+          <Link to="/" className="text-xl font-bold bg-gradient-warm bg-clip-text text-transparent hover:opacity-80 transition-opacity">
             HairConnect
-          </div>
+          </Link>
         </div>
       </header>
 

@@ -7,6 +7,7 @@ import { Search, SlidersHorizontal } from "lucide-react";
 import { StylistCard } from "@/components/StylistCard";
 import { FilterPanel } from "@/components/FilterPanel";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Link } from "react-router-dom";
 
 export type HairTexture = "2a" | "2b" | "2c" | "3a" | "3b" | "3c" | "4a" | "4b" | "4c" | "mixed";
 
@@ -83,9 +84,9 @@ const SearchStylists = () => {
       <header className="border-b border-border bg-background/80 backdrop-blur-sm sticky top-0 z-10">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between mb-4">
-            <h1 className="text-2xl font-bold bg-gradient-warm bg-clip-text text-transparent">
+            <Link to="/" className="text-2xl font-bold bg-gradient-warm bg-clip-text text-transparent hover:opacity-80 transition-opacity">
               HairConnect
-            </h1>
+            </Link>
           </div>
           
           <div className="flex gap-2">
