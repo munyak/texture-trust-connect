@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import logo from "@/assets/hairconnect-logo.png";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -51,8 +52,11 @@ const ParentDashboard = () => {
     <div className="min-h-screen bg-background">
       <header className="border-b">
         <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-          <Link to="/" className="text-2xl font-bold bg-gradient-warm bg-clip-text text-transparent hover:opacity-80 transition-opacity">
-            HairConnect
+          <Link to="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+            <img src={logo} alt="HairConnect" className="h-12 w-12" />
+            <span className="text-2xl font-bold bg-gradient-warm bg-clip-text text-transparent">
+              HairConnect
+            </span>
           </Link>
           <div className="flex gap-2">
             <Button variant="outline" onClick={() => navigate("/search")}>

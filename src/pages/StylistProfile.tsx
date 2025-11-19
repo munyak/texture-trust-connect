@@ -1,4 +1,5 @@
 import { useParams, Link } from "react-router-dom";
+import logo from "@/assets/hairconnect-logo.png";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -72,8 +73,11 @@ const StylistProfile = () => {
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Search</span>
           </Link>
-          <Link to="/" className="text-xl font-bold bg-gradient-warm bg-clip-text text-transparent hover:opacity-80 transition-opacity">
-            HairConnect
+          <Link to="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+            <img src={logo} alt="HairConnect" className="h-10 w-10" />
+            <span className="text-xl font-bold bg-gradient-warm bg-clip-text text-transparent">
+              HairConnect
+            </span>
           </Link>
         </div>
       </header>

@@ -11,6 +11,7 @@ import momTeachingHairCare from "@/assets/mom-teaching-hair-care.jpg";
 import whiteMomMixedDaughter from "@/assets/white-mom-mixed-daughter.jpg";
 import blackStylistMixedChild from "@/assets/black-stylist-mixed-child.jpg";
 import whiteMomWatchingStylist from "@/assets/white-mom-watching-stylist.jpg";
+import logo from "@/assets/hairconnect-logo.png";
 
 const Welcome = () => {
   return (
@@ -18,8 +19,11 @@ const Welcome = () => {
       {/* Header */}
       <header className="border-b border-border bg-background/80 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-          <Link to="/" className="text-2xl font-bold bg-gradient-warm bg-clip-text text-transparent hover:opacity-80 transition-opacity">
-            HairConnect
+          <Link to="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+            <img src={logo} alt="HairConnect" className="h-12 w-12" />
+            <span className="text-2xl font-bold bg-gradient-warm bg-clip-text text-transparent">
+              HairConnect
+            </span>
           </Link>
           <nav className="flex items-center gap-4">
             <Link to="/education">

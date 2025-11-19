@@ -8,6 +8,7 @@ import { StylistCard } from "@/components/StylistCard";
 import { FilterPanel } from "@/components/FilterPanel";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Link } from "react-router-dom";
+import logo from "@/assets/hairconnect-logo.png";
 
 export type HairTexture = "2a" | "2b" | "2c" | "3a" | "3b" | "3c" | "4a" | "4b" | "4c" | "mixed";
 
@@ -84,8 +85,11 @@ const SearchStylists = () => {
       <header className="border-b border-border bg-background/80 backdrop-blur-sm sticky top-0 z-10">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between mb-4">
-            <Link to="/" className="text-2xl font-bold bg-gradient-warm bg-clip-text text-transparent hover:opacity-80 transition-opacity">
-              HairConnect
+            <Link to="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+              <img src={logo} alt="HairConnect" className="h-12 w-12" />
+              <span className="text-2xl font-bold bg-gradient-warm bg-clip-text text-transparent">
+                HairConnect
+              </span>
             </Link>
           </div>
           
