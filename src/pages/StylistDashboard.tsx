@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { format } from "date-fns";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -8,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import { BookingDetailsDialog } from "@/components/stylist/BookingDetailsDialog";
+import { CalendarView } from "@/components/stylist/CalendarView";
 import { 
   Calendar, 
   DollarSign, 
@@ -16,7 +18,8 @@ import {
   LogOut,
   Settings,
   Image as ImageIcon,
-  Eye
+  Eye,
+  CalendarDays
 } from "lucide-react";
 import logoImage from "@/assets/hairconnect-logo.png";
 
@@ -225,6 +228,39 @@ const StylistDashboard = () => {
     }
   };
 
+  const handleReschedule = async (bookingId: string, newDate: Date) => {
+    setIsUpdating(true);
+    try {
+      const { error } = await supabase
+        .from("bookings")
+        .update({ appointment_date: newDate.toISOString() })
+        .eq("id", bookingId);
+
+      if (error) throw error;
+
+      // Update local state
+      setBookings((prev) =>
+        prev.map((b) =>
+          b.id === bookingId ? { ...b, appointment_date: newDate.toISOString() } : b
+        )
+      );
+
+      toast({
+        title: "Appointment Rescheduled",
+        description: `Appointment moved to ${format(newDate, "PPp")}`,
+      });
+    } catch (error: any) {
+      console.error("Error rescheduling booking:", error);
+      toast({
+        title: "Error",
+        description: "Failed to reschedule appointment. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsUpdating(false);
+    }
+  };
+
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -310,6 +346,10 @@ const StylistDashboard = () => {
         <Tabs defaultValue="bookings" className="space-y-4">
           <TabsList>
             <TabsTrigger value="bookings">Bookings</TabsTrigger>
+            <TabsTrigger value="calendar">
+              <CalendarDays className="h-4 w-4 mr-2" />
+              Calendar
+            </TabsTrigger>
             <TabsTrigger value="profile">Profile</TabsTrigger>
           </TabsList>
 
@@ -420,6 +460,14 @@ const StylistDashboard = () => {
                 </CardContent>
               </Card>
             )}
+          </TabsContent>
+
+          <TabsContent value="calendar" className="space-y-4">
+            <CalendarView
+              bookings={bookings}
+              onReschedule={handleReschedule}
+              onBookingClick={handleViewDetails}
+            />
           </TabsContent>
 
           <TabsContent value="profile" className="space-y-4">
