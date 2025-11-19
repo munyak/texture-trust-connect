@@ -14,6 +14,60 @@ export type Database = {
   }
   public: {
     Tables: {
+      bookings: {
+        Row: {
+          appointment_date: string
+          child_id: string
+          created_at: string
+          id: string
+          notes: string | null
+          parent_id: string
+          service_id: string
+          status: string
+          stylist_id: string
+          updated_at: string
+        }
+        Insert: {
+          appointment_date: string
+          child_id: string
+          created_at?: string
+          id?: string
+          notes?: string | null
+          parent_id: string
+          service_id: string
+          status?: string
+          stylist_id: string
+          updated_at?: string
+        }
+        Update: {
+          appointment_date?: string
+          child_id?: string
+          created_at?: string
+          id?: string
+          notes?: string | null
+          parent_id?: string
+          service_id?: string
+          status?: string
+          stylist_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bookings_child_id_fkey"
+            columns: ["child_id"]
+            isOneToOne: false
+            referencedRelation: "children"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bookings_service_id_fkey"
+            columns: ["service_id"]
+            isOneToOne: false
+            referencedRelation: "services"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       children: {
         Row: {
           age: number | null
@@ -88,6 +142,27 @@ export type Database = {
           profile_image_url?: string | null
           role?: Database["public"]["Enums"]["user_role"]
           updated_at?: string
+        }
+        Relationships: []
+      }
+      saved_stylists: {
+        Row: {
+          created_at: string
+          id: string
+          parent_id: string
+          stylist_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          parent_id: string
+          stylist_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          parent_id?: string
+          stylist_id?: string
         }
         Relationships: []
       }
