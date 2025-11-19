@@ -1,6 +1,7 @@
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ChildFormData, HairTexture } from "@/pages/onboarding/ParentOnboarding";
+import hairTextureImage from "@/assets/hair-texture-detail.jpg";
 
 interface HairTextureStepProps {
   formData: ChildFormData;
@@ -22,7 +23,15 @@ const hairTextureOptions: { value: HairTexture; label: string; description: stri
 
 export const HairTextureStep = ({ formData, updateFormData }: HairTextureStepProps) => {
   return (
-    <div className="space-y-4 animate-fade-in">
+    <div className="space-y-6 animate-fade-in">
+      <div className="rounded-lg overflow-hidden shadow-soft">
+        <img
+          src={hairTextureImage}
+          alt="Beautiful natural hair texture example"
+          className="w-full h-48 object-cover"
+        />
+      </div>
+      
       <div>
         <Label className="text-base mb-4 block">Select Hair Texture Type *</Label>
         <RadioGroup
@@ -48,7 +57,7 @@ export const HairTextureStep = ({ formData, updateFormData }: HairTextureStepPro
         </RadioGroup>
       </div>
 
-      <div className="bg-accent/50 border border-border rounded-lg p-4 mt-6">
+      <div className="bg-accent/50 border border-border rounded-lg p-4">
         <p className="text-sm text-muted-foreground">
           Not sure? You can upload photos in the next step to help stylists understand your child's unique hair texture.
         </p>
