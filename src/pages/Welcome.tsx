@@ -18,14 +18,17 @@ const Welcome = () => {
           <div className="text-2xl font-bold bg-gradient-warm bg-clip-text text-transparent">
             HairConnect
           </div>
-          <div className="flex gap-3">
+          <nav className="flex items-center gap-4">
+            <Link to="/education">
+              <Button variant="ghost">Hair Care Tips</Button>
+            </Link>
             <Link to="/login">
               <Button variant="ghost">Sign In</Button>
             </Link>
             <Link to="/signup">
               <Button>Get Started</Button>
             </Link>
-          </div>
+          </nav>
         </div>
       </header>
 
