@@ -10,6 +10,8 @@ import { Star, MapPin, Check, Clock, DollarSign, Home, ArrowLeft } from "lucide-
 import { PortfolioGallery } from "@/components/stylist/PortfolioGallery";
 import { ServicesList } from "@/components/stylist/ServicesList";
 import { ReviewsList } from "@/components/stylist/ReviewsList";
+import { BookingDialog } from "@/components/booking/BookingDialog";
+import { SaveStylistButton } from "@/components/stylist/SaveStylistButton";
 
 const StylistProfile = () => {
   const { id } = useParams<{ id: string }>();
@@ -212,9 +214,15 @@ const StylistProfile = () => {
                 <CardTitle className="text-lg">Ready to Book?</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <Button className="w-full shadow-glow" size="lg">
-                  Book Appointment
-                </Button>
+                <div className="flex gap-2">
+                  <div className="flex-1">
+                    <BookingDialog 
+                      stylistId={id!} 
+                      stylistName={stylist.profiles?.full_name || "Stylist"} 
+                    />
+                  </div>
+                  <SaveStylistButton stylistId={id!} />
+                </div>
                 
                 <Separator />
 
