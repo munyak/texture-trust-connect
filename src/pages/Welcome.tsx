@@ -8,6 +8,9 @@ import stylistBraidingSalon from "@/assets/stylist-braiding-salon.jpg";
 import momBraidingHome from "@/assets/mom-braiding-home.jpg";
 import professionalStylingCurls from "@/assets/professional-styling-curls.jpg";
 import momTeachingHairCare from "@/assets/mom-teaching-hair-care.jpg";
+import whiteMomMixedDaughter from "@/assets/white-mom-mixed-daughter.jpg";
+import blackStylistMixedChild from "@/assets/black-stylist-mixed-child.jpg";
+import whiteMomWatchingStylist from "@/assets/white-mom-watching-stylist.jpg";
 
 const Welcome = () => {
   return (
@@ -123,15 +126,15 @@ const Welcome = () => {
           <div className="grid md:grid-cols-3 gap-6">
             <div className="animate-fade-in">
               <img
-                src={momBraidingHome}
-                alt="Mother braiding daughter's hair at home"
+                src={whiteMomWatchingStylist}
+                alt="White mother watching Black stylist braid her mixed-race daughter's hair"
                 className="w-full h-64 object-cover rounded-2xl shadow-medium"
               />
             </div>
             <div className="animate-fade-in" style={{ animationDelay: "0.1s" }}>
               <img
-                src={stylistBraidingSalon}
-                alt="Professional stylist braiding in salon"
+                src={blackStylistMixedChild}
+                alt="Black professional stylist styling mixed-race child's textured hair"
                 className="w-full h-64 object-cover rounded-2xl shadow-medium"
               />
             </div>
@@ -175,8 +178,8 @@ const Welcome = () => {
             <div className="animate-fade-in" style={{ animationDelay: "0.2s" }}>
               <div className="grid grid-cols-2 gap-4">
                 <img
-                  src={momTeachingHairCare}
-                  alt="Mom teaching daughter hair care"
+                  src={whiteMomMixedDaughter}
+                  alt="White mother caring for her mixed-race daughter's natural curls"
                   className="w-full h-48 object-cover rounded-xl shadow-medium"
                 />
                 <img
