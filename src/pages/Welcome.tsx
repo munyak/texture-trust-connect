@@ -12,8 +12,66 @@ import whiteMomMixedDaughter from "@/assets/white-mom-mixed-daughter.jpg";
 import blackStylistMixedChild from "@/assets/black-stylist-mixed-child.jpg";
 import whiteMomWatchingStylist from "@/assets/white-mom-watching-stylist.jpg";
 import logo from "@/assets/hairconnect-logo.png";
+import WelcomeChatbot from "@/components/WelcomeChatbot";
+import { supabase } from "@/integrations/supabase/client";
+import { useEffect, useState } from "react";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Star, MapPin, Search } from "lucide-react";
+import { Input } from "@/components/ui/input";
+
+interface FeaturedStylist {
+  id: string;
+  full_name: string;
+  profile_image_url: string | null;
+  stylist_profile: {
+    bio: string;
+    shop_address: string;
+    rating: number;
+    review_count: number;
+    specializations: string[];
+    verified: boolean;
+  } | null;
+}
 
 const Welcome = () => {
+  const [featuredStylists, setFeaturedStylists] = useState<FeaturedStylist[]>([]);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  useEffect(() => {
+    const fetchFeaturedStylists = async () => {
+      const { data, error } = await supabase
+        .from("profiles")
+        .select(`
+          id,
+          full_name,
+          profile_image_url,
+          stylist_profile:stylist_profiles(
+            bio,
+            shop_address,
+            rating,
+            review_count,
+            specializations,
+            verified
+          )
+        `)
+        .eq("role", "stylist")
+        .not("stylist_profile", "is", null)
+        .order("created_at", { ascending: false })
+        .limit(6);
+
+      if (!error && data) {
+        setFeaturedStylists(data as FeaturedStylist[]);
+      }
+    };
+
+    fetchFeaturedStylists();
+  }, []);
+
+  const handleSearch = () => {
+    window.location.href = `/search?q=${encodeURIComponent(searchQuery)}`;
+  };
+
   return (
     <div className="min-h-screen bg-gradient-subtle">
       {/* Header */}
@@ -39,29 +97,117 @@ const Welcome = () => {
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="container mx-auto px-4 py-16 md:py-24">
-        <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
-          <div className="animate-fade-in">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-foreground">
-              Find the Perfect Hair Stylist for Your Child
-            </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-8">
-              Connect with culturally competent stylists who specialize in textured hair. Find trusted professionals who celebrate your child's unique beauty.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link to="/signup/parent">
-                <Button size="lg" className="shadow-glow">
-                  Find a Stylist
-                </Button>
-              </Link>
-              <Link to="/signup/stylist">
-                <Button size="lg" variant="outline">
-                  Join as a Stylist
-                </Button>
-              </Link>
+      {/* Hero Section with Search */}
+      <section className="container mx-auto px-4 py-12 md:py-16">
+        <div className="max-w-4xl mx-auto text-center animate-fade-in">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-foreground">
+            Find the Perfect Hair Stylist for Your Child
+          </h1>
+          <p className="text-lg md:text-xl text-muted-foreground mb-8">
+            Connect with culturally competent stylists who specialize in textured hair
+          </p>
+          
+          {/* Search Bar */}
+          <div className="max-w-2xl mx-auto mb-12">
+            <div className="flex gap-2">
+              <div className="relative flex-1">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <Input
+                  placeholder="Search by location, service, or hair type..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyPress={(e) => e.key === "Enter" && handleSearch()}
+                  className="pl-10 h-14 text-lg"
+                />
+              </div>
+              <Button size="lg" onClick={handleSearch} className="h-14 px-8">
+                Search
+              </Button>
             </div>
           </div>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link to="/signup/parent">
+              <Button size="lg" className="shadow-glow">
+                Find a Stylist
+              </Button>
+            </Link>
+            <Link to="/signup/stylist">
+              <Button size="lg" variant="outline">
+                Join as a Stylist
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Stylists */}
+      {featuredStylists.length > 0 && (
+        <section className="container mx-auto px-4 py-12">
+          <h2 className="text-3xl font-bold mb-8 text-center">Featured Stylists</h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {featuredStylists.map((stylist) => (
+              <Link key={stylist.id} to={`/stylist/${stylist.id}`}>
+                <Card className="p-6 hover:shadow-medium transition-shadow cursor-pointer">
+                  <div className="flex items-start gap-4 mb-4">
+                    <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary font-semibold text-xl flex-shrink-0">
+                      {stylist.full_name.charAt(0)}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 mb-1">
+                        <h3 className="font-semibold text-lg truncate">{stylist.full_name}</h3>
+                        {stylist.stylist_profile?.verified && (
+                          <Badge variant="secondary" className="text-xs">Verified</Badge>
+                        )}
+                      </div>
+                      {stylist.stylist_profile && (
+                        <>
+                          <div className="flex items-center gap-1 text-sm mb-2">
+                            <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                            <span className="font-medium">{stylist.stylist_profile.rating}</span>
+                            <span className="text-muted-foreground">
+                              ({stylist.stylist_profile.review_count})
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-1 text-sm text-muted-foreground mb-3">
+                            <MapPin className="w-4 h-4" />
+                            <span className="truncate">{stylist.stylist_profile.shop_address}</span>
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                  {stylist.stylist_profile?.bio && (
+                    <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
+                      {stylist.stylist_profile.bio}
+                    </p>
+                  )}
+                  {stylist.stylist_profile?.specializations && (
+                    <div className="flex flex-wrap gap-1">
+                      {stylist.stylist_profile.specializations.slice(0, 4).map((spec: string) => (
+                        <Badge key={spec} variant="outline" className="text-xs">
+                          {spec.toUpperCase()}
+                        </Badge>
+                      ))}
+                    </div>
+                  )}
+                </Card>
+              </Link>
+            ))}
+          </div>
+          <div className="text-center mt-8">
+            <Link to="/search">
+              <Button size="lg" variant="outline">
+                View All Stylists
+              </Button>
+            </Link>
+          </div>
+        </section>
+      )}
+
+      {/* Original Hero Image Section - now as secondary */}
+      <section className="container mx-auto px-4 py-12">
+        <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
           <div className="animate-fade-in relative" style={{ animationDelay: "0.2s" }}>
             <div className="relative rounded-2xl overflow-hidden shadow-medium">
               <img
@@ -70,6 +216,32 @@ const Welcome = () => {
                 className="w-full h-auto"
               />
             </div>
+          </div>
+          <div className="animate-fade-in">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">
+              Why Choose HairConnect?
+            </h2>
+            <p className="text-lg text-muted-foreground mb-6">
+              We understand that finding the right stylist for textured hair can be challenging. That's why we've created a platform where parents can discover verified stylists who specialize in caring for and celebrating natural hair.
+            </p>
+            <ul className="space-y-3 text-muted-foreground">
+              <li className="flex items-start gap-2">
+                <span className="text-primary">✓</span>
+                <span>Verified stylists with expertise in 2a-4c hair textures</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-primary">✓</span>
+                <span>Read reviews from other parents in your community</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-primary">✓</span>
+                <span>Easy booking and communication tools</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-primary">✓</span>
+                <span>Educational resources for hair care at home</span>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
@@ -225,6 +397,9 @@ const Welcome = () => {
           <p>&copy; 2025 HairConnect. All rights reserved.</p>
         </div>
       </footer>
+
+      {/* AI Chatbot */}
+      <WelcomeChatbot />
     </div>
   );
 };
