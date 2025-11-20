@@ -13,6 +13,7 @@ import blackStylistMixedChild from "@/assets/black-stylist-mixed-child.jpg";
 import whiteMomWatchingStylist from "@/assets/white-mom-watching-stylist.jpg";
 import logo from "@/assets/hairconnect-logo.png";
 import WelcomeChatbot from "@/components/WelcomeChatbot";
+import { PopularCategories } from "@/components/PopularCategories";
 import { supabase } from "@/integrations/supabase/client";
 import { useEffect, useState } from "react";
 import { Card } from "@/components/ui/card";
@@ -140,6 +141,9 @@ const Welcome = () => {
           </div>
         </div>
       </section>
+
+      {/* Popular Categories Section */}
+      <PopularCategories />
 
       {/* Featured Stylists */}
       {featuredStylists.length > 0 && (
