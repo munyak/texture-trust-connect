@@ -14,6 +14,7 @@ import whiteMomWatchingStylist from "@/assets/white-mom-watching-stylist.jpg";
 import logo from "@/assets/hairconnect-logo.png";
 import WelcomeChatbot from "@/components/WelcomeChatbot";
 import { PopularCategories } from "@/components/PopularCategories";
+import { WelcomeQuestionnaire } from "@/components/WelcomeQuestionnaire";
 import { supabase } from "@/integrations/supabase/client";
 import { useEffect, useState } from "react";
 import { Card } from "@/components/ui/card";
@@ -404,6 +405,9 @@ const Welcome = () => {
 
       {/* AI Chatbot */}
       <WelcomeChatbot />
+      
+      {/* Welcome Questionnaire */}
+      <WelcomeQuestionnaire />
     </div>
   );
 };
