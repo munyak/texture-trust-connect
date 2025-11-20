@@ -1,10 +1,11 @@
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { MessageCircle, X, Send, Loader2 } from "lucide-react";
+import { MessageCircle, X, Send } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { toast } from "sonner";
+import { TypingIndicator } from "./TypingIndicator";
 
 type Message = {
   role: "user" | "assistant";
@@ -126,7 +127,7 @@ const WelcomeChatbot = () => {
         <Button
           onClick={() => setIsOpen(true)}
           size="lg"
-          className="fixed bottom-6 right-6 rounded-full h-14 w-14 shadow-glow z-50 animate-fade-in"
+          className="fixed bottom-6 right-6 rounded-full h-14 w-14 shadow-glow z-50 animate-fade-in hover:scale-110 transition-transform duration-200"
         >
           <MessageCircle className="h-6 w-6" />
         </Button>
@@ -134,9 +135,9 @@ const WelcomeChatbot = () => {
 
       {/* Chat Window */}
       {isOpen && (
-        <Card className="fixed bottom-6 right-6 w-96 h-[600px] shadow-elegant z-50 flex flex-col animate-fade-in">
+        <Card className="fixed bottom-6 right-6 w-96 h-[600px] shadow-elegant z-50 flex flex-col animate-scale-in">
           {/* Header */}
-          <div className="bg-primary text-primary-foreground p-4 rounded-t-lg flex justify-between items-center">
+          <div className="bg-gradient-warm text-primary-foreground p-4 rounded-t-lg flex justify-between items-center">
             <div className="flex items-center gap-2">
               <MessageCircle className="h-5 w-5" />
               <div>
@@ -160,31 +161,29 @@ const WelcomeChatbot = () => {
               {messages.map((message, index) => (
                 <div
                   key={index}
-                  className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
+                  className={`flex ${message.role === "user" ? "justify-end" : "justify-start"} animate-fade-in`}
                 >
                   <div
-                    className={`max-w-[80%] rounded-lg p-3 ${
+                    className={`max-w-[80%] rounded-2xl p-3 transition-all duration-200 ${
                       message.role === "user"
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-muted text-foreground"
+                        ? "bg-primary text-primary-foreground rounded-br-sm"
+                        : "bg-muted/70 text-foreground rounded-bl-sm"
                     }`}
                   >
-                    <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                    <p className="text-sm whitespace-pre-wrap leading-relaxed">{message.content}</p>
                   </div>
                 </div>
               ))}
               {isLoading && (
                 <div className="flex justify-start">
-                  <div className="bg-muted rounded-lg p-3">
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  </div>
+                  <TypingIndicator />
                 </div>
               )}
             </div>
           </ScrollArea>
 
           {/* Input */}
-          <div className="p-4 border-t">
+          <div className="p-4 border-t bg-background/50 backdrop-blur-sm">
             <div className="flex gap-2">
               <Input
                 value={input}
@@ -192,8 +191,14 @@ const WelcomeChatbot = () => {
                 onKeyPress={handleKeyPress}
                 placeholder="Type your message..."
                 disabled={isLoading}
+                className="transition-all duration-200 focus:shadow-sm"
               />
-              <Button onClick={handleSend} size="icon" disabled={isLoading || !input.trim()}>
+              <Button 
+                onClick={handleSend} 
+                size="icon" 
+                disabled={isLoading || !input.trim()}
+                className="transition-all duration-200 hover:scale-105"
+              >
                 <Send className="h-4 w-4" />
               </Button>
             </div>
