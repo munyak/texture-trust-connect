@@ -97,32 +97,26 @@ const StylistProfile = () => {
               </div>
 
               <div className="flex-1">
-                <div className="flex items-start justify-between flex-wrap gap-4 mb-4">
-                  <div>
-                    <div className="flex items-center gap-3 mb-2">
-                      <h1 className="text-3xl font-bold text-foreground">
-                        {stylist.profiles?.full_name}
-                      </h1>
-                      {stylist.verified && (
-                        <div className="bg-success/10 rounded-full p-1.5">
-                          <Check className="w-5 h-5 text-success" />
-                        </div>
-                      )}
-                    </div>
-                    <div className="flex items-center gap-2 text-lg mb-3">
-                      <Star className="w-5 h-5 fill-primary text-primary" />
-                      <span className="font-semibold text-foreground">
-                        {stylist.rating?.toFixed(1) || "New"}
-                      </span>
-                      <span className="text-muted-foreground">
-                        ({stylist.review_count || 0} reviews)
-                      </span>
-                    </div>
+                <div className="mb-4">
+                  <div className="flex items-center gap-3 mb-2">
+                    <h1 className="text-3xl font-bold text-foreground">
+                      {stylist.profiles?.full_name}
+                    </h1>
+                    {stylist.verified && (
+                      <div className="bg-success/10 rounded-full p-1.5">
+                        <Check className="w-5 h-5 text-success" />
+                      </div>
+                    )}
                   </div>
-
-                  <Button size="lg" className="shadow-glow">
-                    Book Appointment
-                  </Button>
+                  <div className="flex items-center gap-2 text-lg mb-3">
+                    <Star className="w-5 h-5 fill-primary text-primary" />
+                    <span className="font-semibold text-foreground">
+                      {stylist.rating?.toFixed(1) || "New"}
+                    </span>
+                    <span className="text-muted-foreground">
+                      ({stylist.review_count || 0} reviews)
+                    </span>
+                  </div>
                 </div>
 
                 <div className="flex flex-wrap gap-2 mb-4">
