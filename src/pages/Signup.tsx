@@ -7,6 +7,7 @@ import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Separator } from "@/components/ui/separator";
 
 const Signup = () => {
   const [searchParams] = useSearchParams();
@@ -14,6 +15,7 @@ const Signup = () => {
   const defaultRole = searchParams.get("role") || "parent";
   
   const [isLoading, setIsLoading] = useState(false);
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -62,6 +64,26 @@ const Signup = () => {
       toast.error(error.message || "Failed to create account");
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleGoogleSignUp = async () => {
+    setIsGoogleLoading(true);
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: `${window.location.origin}/onboarding/${formData.role}`,
+          queryParams: {
+            role: formData.role,
+          },
+        },
+      });
+
+      if (error) throw error;
+    } catch (error: any) {
+      toast.error(error.message || "Failed to sign up with Google");
+      setIsGoogleLoading(false);
     }
   };
 
@@ -136,6 +158,23 @@ const Signup = () => {
               {isLoading ? "Creating Account..." : "Sign Up"}
             </Button>
           </form>
+
+          <div className="relative my-4">
+            <Separator />
+            <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-card px-2 text-xs text-muted-foreground">
+              OR
+            </span>
+          </div>
+
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full"
+            onClick={handleGoogleSignUp}
+            disabled={isGoogleLoading}
+          >
+            {isGoogleLoading ? "Connecting..." : "Continue with Google"}
+          </Button>
 
           <p className="text-center text-sm text-muted-foreground mt-4">
             Already have an account?{" "}
