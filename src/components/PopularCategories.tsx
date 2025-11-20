@@ -21,8 +21,8 @@ const categories: Category[] = [
   },
   {
     id: "type-4-hair",
-    name: "Type 4 Hair Specialists",
-    description: "Coily & kinky hair experts",
+    name: "Coily Hair Specialists",
+    description: "Type 4a-4c experts",
     icon: Users,
     hairTexture: "4",
     searchCount: 2134,
@@ -36,8 +36,8 @@ const categories: Category[] = [
   },
   {
     id: "type-3-hair",
-    name: "Type 3 Hair Specialists",
-    description: "Curly hair experts",
+    name: "Curly Hair Specialists",
+    description: "Type 3a-3c experts",
     icon: Users,
     hairTexture: "3",
     searchCount: 1823,
