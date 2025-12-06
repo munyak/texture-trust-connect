@@ -20,18 +20,25 @@ const StylistProfile = () => {
   const { data: stylist, isLoading, error } = useQuery({
     queryKey: ["stylist", id],
     queryFn: async () => {
-      const { data, error } = await supabase
+      // Get stylist profile and services
+      const { data: stylistData, error: stylistError } = await supabase
         .from("stylist_profiles")
-        .select(`
-          *,
-          profiles:profiles(full_name, profile_image_url, phone),
-          services:services(*)
-        `)
+        .select(`*, services:services(*)`)
         .eq("id", id)
         .single();
 
-      if (error) throw error;
-      return data;
+      if (stylistError) throw stylistError;
+
+      // Get public profile data using secure function
+      const { data: publicProfile, error: profileError } = await supabase
+        .rpc('get_stylist_public_profile', { stylist_id: id });
+
+      if (profileError) throw profileError;
+
+      return {
+        ...stylistData,
+        profiles: publicProfile?.[0] || null
+      };
     },
   });
 

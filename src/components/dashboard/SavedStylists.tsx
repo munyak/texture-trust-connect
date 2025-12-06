@@ -18,27 +18,40 @@ export const SavedStylists = () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) throw new Error("Not authenticated");
 
-      const { data, error } = await supabase
+      // Get saved stylists
+      const { data: savedData, error: savedError } = await supabase
         .from("saved_stylists")
-        .select(`
-          *,
-          stylist:stylist_id (
-            profiles!inner (full_name, profile_image_url),
-            stylist_profiles!inner (
-              bio,
-              rating,
-              review_count,
-              shop_address,
-              specializations,
-              base_price
-            )
-          )
-        `)
+        .select(`*`)
         .eq("parent_id", user.id)
         .order("created_at", { ascending: false });
 
-      if (error) throw error;
-      return data;
+      if (savedError) throw savedError;
+      if (!savedData || savedData.length === 0) return [];
+
+      // Get stylist profiles for saved stylists
+      const stylistIds = savedData.map(s => s.stylist_id);
+      
+      const { data: stylistProfiles, error: stylistError } = await supabase
+        .from("stylist_profiles")
+        .select(`*`)
+        .in("id", stylistIds);
+
+      if (stylistError) throw stylistError;
+
+      // Get public profile data using secure function
+      const { data: publicProfiles, error: profilesError } = await supabase
+        .rpc('get_all_stylists_public_profiles');
+
+      if (profilesError) throw profilesError;
+
+      // Merge data
+      return savedData.map(saved => ({
+        ...saved,
+        stylist: {
+          profiles: publicProfiles?.find(p => p.id === saved.stylist_id) || null,
+          stylist_profiles: stylistProfiles?.find(sp => sp.id === saved.stylist_id) || null
+        }
+      }));
     },
   });
 

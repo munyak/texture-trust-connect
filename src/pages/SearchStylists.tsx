@@ -30,12 +30,16 @@ const SearchStylists = () => {
   const { data: stylists, isLoading } = useQuery({
     queryKey: ["stylists", filters],
     queryFn: async () => {
+      // Get public stylist profiles using secure function
+      const { data: publicProfiles, error: profilesError } = await supabase
+        .rpc('get_all_stylists_public_profiles');
+      
+      if (profilesError) throw profilesError;
+
+      // Build query for stylist_profiles
       let query = supabase
         .from("stylist_profiles")
-        .select(`
-          *,
-          profiles:profiles(full_name, profile_image_url)
-        `)
+        .select(`*`)
         .order("rating", { ascending: false });
 
       if (filters.verified) {
@@ -57,7 +61,12 @@ const SearchStylists = () => {
       const { data, error } = await query;
 
       if (error) throw error;
-      return data;
+
+      // Merge stylist profiles with public profile data
+      return data?.map(stylist => ({
+        ...stylist,
+        profiles: publicProfiles?.find(p => p.id === stylist.id) || null
+      }));
     },
   });
 
