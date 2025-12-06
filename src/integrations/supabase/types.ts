@@ -298,6 +298,22 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_all_stylists_public_profiles: {
+        Args: never
+        Returns: {
+          full_name: string
+          id: string
+          profile_image_url: string
+        }[]
+      }
+      get_stylist_public_profile: {
+        Args: { stylist_id: string }
+        Returns: {
+          full_name: string
+          id: string
+          profile_image_url: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
