@@ -1,17 +1,18 @@
 import { Button } from "@/components/ui/button";
 import { Heart, Shield, Users } from "lucide-react";
 import { Link } from "react-router-dom";
-import heroImage from "@/assets/hero-girl-curls.jpg";
-import motherDaughterImage from "@/assets/mother-daughter-styling.jpg";
-import diverseChildrenImage from "@/assets/diverse-children-hair.jpg";
-import stylistBraidingSalon from "@/assets/stylist-braiding-salon.jpg";
-import momBraidingHome from "@/assets/mom-braiding-home.jpg";
-import professionalStylingCurls from "@/assets/professional-styling-curls.jpg";
-import momTeachingHairCare from "@/assets/mom-teaching-hair-care.jpg";
-import whiteMomMixedDaughter from "@/assets/white-mom-mixed-daughter.jpg";
-import blackStylistMixedChild from "@/assets/black-stylist-mixed-child.jpg";
-import whiteMomWatchingStylist from "@/assets/white-mom-watching-stylist.jpg";
-import logo from "@/assets/hairconnect-logo.png";
+// KANUN CURLS - Bold Crown Theme Images
+import heroImage from "@/assets/hero-mom-stylist-daughter.png";
+import motherDaughterImage from "@/assets/mom-learning-braiding.png";
+import diverseChildrenImage from "@/assets/child-braids-portrait.png";
+import stylistBraidingSalon from "@/assets/stylist-profile-hero.png";
+import momBraidingHome from "@/assets/in-home-styling.png";
+import professionalStylingCurls from "@/assets/stylist-profile-hero.png";
+import momTeachingHairCare from "@/assets/mom-learning-braiding.png";
+import whiteMomMixedDaughter from "@/assets/hero-mom-stylist-daughter.png";
+import blackStylistMixedChild from "@/assets/child-braids-portrait.png";
+import whiteMomWatchingStylist from "@/assets/in-home-styling.png";
+import logo from "@/assets/kanuncurls-logo.png";
 import WelcomeChatbot from "@/components/WelcomeChatbot";
 import { PopularCategories } from "@/components/PopularCategories";
 import { WelcomeQuestionnaire } from "@/components/WelcomeQuestionnaire";
@@ -80,9 +81,9 @@ const Welcome = () => {
       <header className="border-b border-border bg-background/80 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-4 flex justify-between items-center">
           <Link to="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
-            <img src={logo} alt="HairConnect" className="h-12 w-12" />
-            <span className="text-2xl font-bold bg-gradient-warm bg-clip-text text-transparent">
-              HairConnect
+            <span className="text-2xl font-bold">
+              <span className="text-foreground">Kanun</span>
+              <span className="text-primary">Curls</span>
             </span>
           </Link>
           <nav className="flex items-center gap-4">
@@ -102,11 +103,12 @@ const Welcome = () => {
       {/* Hero Section with Search */}
       <section className="container mx-auto px-4 py-12 md:py-16">
         <div className="max-w-4xl mx-auto text-center animate-fade-in">
+          <p className="text-sm font-semibold text-primary mb-4 tracking-wide">✨ TRUSTED BY 10,000+ PARENTS</p>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-foreground">
-            Find the Perfect Hair Stylist for Your Child
+            Crown Your Kids <span className="text-primary">Right</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground mb-8">
-            Connect with culturally competent stylists who specialize in textured hair
+            Connect with culturally competent stylists who celebrate and specialize in textured hair
           </p>
           
           {/* Search Bar */}
