@@ -12,7 +12,7 @@ import momTeachingHairCare from "@/assets/mom-learning-braiding.png";
 import whiteMomMixedDaughter from "@/assets/hero-mom-stylist-daughter.png";
 import blackStylistMixedChild from "@/assets/child-braids-portrait.png";
 import whiteMomWatchingStylist from "@/assets/in-home-styling.png";
-import logo from "@/assets/kanuncurls-logo.png";
+import logo from "@/assets/hairconnect-logo.png";
 import WelcomeChatbot from "@/components/WelcomeChatbot";
 import { PopularCategories } from "@/components/PopularCategories";
 import { WelcomeQuestionnaire } from "@/components/WelcomeQuestionnaire";
@@ -81,6 +81,7 @@ const Welcome = () => {
       <header className="border-b border-border bg-background/80 backdrop-blur-sm">
         <div className="container mx-auto px-4 py-4 flex justify-between items-center">
           <Link to="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+            <img src={logo} alt="Kanun Curls" className="h-10 w-10" />
             <span className="text-2xl font-bold">
               <span className="text-foreground">Kanun</span>
               <span className="text-primary">Curls</span>
