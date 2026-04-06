@@ -303,7 +303,7 @@ const StylistDashboard = () => {
       <header className="border-b bg-card/50 backdrop-blur supports-[backdrop-filter]:bg-card/50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link to="/">
-            <img src={logoImage} alt="HairConnect" className="h-12" />
+            <img src={logoImage} alt="KanunCurls" className="h-12" />
           </Link>
           <div className="flex items-center gap-4">
             <Button variant="ghost" size="icon">

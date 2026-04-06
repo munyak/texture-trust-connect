@@ -12,7 +12,7 @@ const HairEducation = () => {
   return (
     <>
       <Helmet>
-        <title>Natural Hair Care Education for Black & Mixed Girls | HairConnect</title>
+        <title>Natural Hair Care Education for Black & Mixed Girls | KanunCurls</title>
         <meta 
           name="description" 
           content="Expert natural hair care tips, tutorials, and guidance for Black and mixed-race children. Learn about hair types 2A-4C, protective styling, detangling, and healthy hair routines." 
@@ -32,9 +32,9 @@ const HairEducation = () => {
         <header className="border-b border-border bg-background/80 backdrop-blur-sm sticky top-0 z-10">
           <div className="container mx-auto px-4 py-4 flex items-center justify-between">
             <Link to="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
-              <img src={logo} alt="HairConnect" className="h-12 w-12" />
+              <img src={logo} alt="KanunCurls" className="h-12 w-12" />
               <span className="text-xl font-bold bg-gradient-warm bg-clip-text text-transparent">
-                HairConnect
+                KanunCurls
               </span>
             </Link>
             <nav className="flex gap-4">

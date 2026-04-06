@@ -85,7 +85,7 @@ export function WelcomeQuestionnaire() {
             <X className="h-4 w-4" />
           </Button>
           <DialogTitle className="text-2xl text-center pr-8">
-            {step === 1 && "Welcome to HairConnect! 👋"}
+            {step === 1 && "Welcome to KanunCurls! 👋"}
             {step === 2 && "What's Your Child's Hair Texture?"}
             {step === 3 && "Ready to Get Started?"}
           </DialogTitle>

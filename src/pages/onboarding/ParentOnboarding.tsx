@@ -114,7 +114,7 @@ const ParentOnboarding = () => {
         <CardHeader>
           <div className="text-center mb-4">
             <div className="text-2xl font-bold bg-gradient-warm bg-clip-text text-transparent">
-              HairConnect
+              KanunCurls
             </div>
           </div>
           <CardTitle>Add Your Child's Profile</CardTitle>

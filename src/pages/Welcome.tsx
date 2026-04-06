@@ -40,6 +40,13 @@ interface FeaturedStylist {
 const Welcome = () => {
   const [featuredStylists, setFeaturedStylists] = useState<FeaturedStylist[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setIsLoggedIn(!!session);
+    });
+  }, []);
 
   useEffect(() => {
     const fetchFeaturedStylists = async () => {
@@ -132,7 +139,7 @@ const Welcome = () => {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/signup/parent">
+            <Link to="/search">
               <Button size="lg" className="shadow-glow">
                 Find a Stylist
               </Button>
@@ -227,7 +234,7 @@ const Welcome = () => {
           </div>
           <div className="animate-fade-in">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">
-              Why Choose HairConnect?
+              Why Choose KanunCurls?
             </h2>
             <p className="text-lg text-muted-foreground mb-6">
               We understand that finding the right stylist for textured hair can be challenging. That's why we've created a platform where parents can discover verified stylists who specialize in caring for and celebrating natural hair.
@@ -337,7 +344,7 @@ const Welcome = () => {
       <section className="bg-accent/30 py-16">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
-            <div className="animate-fade-in">
+            <div className="animate-fade-in min-w-0">
               <h2 className="text-3xl md:text-4xl font-bold mb-6 text-foreground">
                 Celebrating Every Texture
               </h2>
@@ -389,20 +396,35 @@ const Welcome = () => {
             Ready to Get Started?
           </h2>
           <p className="text-xl mb-8 text-primary-foreground/90 max-w-2xl mx-auto">
-            Join parents who have found trusted stylists for their children
+            {isLoggedIn
+              ? "Discover stylists who celebrate every texture"
+              : "Join parents who have found trusted stylists for their children"}
           </p>
-          <Link to="/signup?role=parent">
-            <Button size="lg" variant="secondary" className="shadow-medium">
-              Create Your Free Account
-            </Button>
-          </Link>
+          {isLoggedIn ? (
+            <Link to="/search">
+              <Button size="lg" variant="secondary" className="shadow-medium">
+                Find a Stylist
+              </Button>
+            </Link>
+          ) : (
+            <Link to="/signup?role=parent">
+              <Button size="lg" variant="secondary" className="shadow-medium">
+                Create Your Free Account
+              </Button>
+            </Link>
+          )}
         </div>
       </section>
 
       {/* Footer */}
       <footer className="border-t border-border bg-background py-8">
         <div className="container mx-auto px-4 text-center text-muted-foreground">
-          <p>&copy; 2025 HairConnect. All rights reserved.</p>
+          <div className="flex justify-center gap-6 mb-4">
+            <Link to="/education" className="hover:text-primary transition-colors">Hair Care Tips</Link>
+            <Link to="/search" className="hover:text-primary transition-colors">Find a Stylist</Link>
+            <Link to="/signup/stylist" className="hover:text-primary transition-colors">Join as a Stylist</Link>
+          </div>
+          <p>&copy; 2025 KanunCurls. All rights reserved.</p>
         </div>
       </footer>
 

@@ -36,6 +36,7 @@ const Signup = () => {
             full_name: formData.fullName,
             role: formData.role,
           },
+          emailRedirectTo: `${window.location.origin}/`,
         },
       });
 
@@ -92,7 +93,7 @@ const Signup = () => {
       <Card className="w-full max-w-md shadow-medium animate-fade-in">
         <CardHeader className="text-center">
           <Link to="/" className="text-3xl font-bold bg-gradient-warm bg-clip-text text-transparent mx-auto mb-2 inline-block">
-            HairConnect
+            KanunCurls
           </Link>
           <CardTitle>Create Your Account</CardTitle>
           <CardDescription>Join our community of parents and stylists</CardDescription>

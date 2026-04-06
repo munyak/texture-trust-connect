@@ -82,7 +82,7 @@ const Login = () => {
       <Card className="w-full max-w-md shadow-medium animate-fade-in">
         <CardHeader className="text-center">
           <Link to="/">
-            <img src={logoImage} alt="HairConnect" className="h-16 mx-auto mb-4" />
+            <img src={logoImage} alt="KanunCurls" className="h-16 mx-auto mb-4" />
           </Link>
           <CardTitle>Welcome Back</CardTitle>
           <CardDescription>Sign in to your account</CardDescription>

@@ -74,7 +74,7 @@ const ParentSignup = () => {
       if (profileError) throw profileError;
 
       toast({
-        title: "Welcome to HairConnect!",
+        title: "Welcome to KanunCurls!",
         description: "Your account has been created successfully.",
       });
 
@@ -118,11 +118,11 @@ const ParentSignup = () => {
       <Card className="w-full max-w-md border-2">
         <CardHeader className="text-center">
           <Link to="/">
-            <img src={logoImage} alt="HairConnect" className="h-16 mx-auto mb-4" />
+            <img src={logoImage} alt="KanunCurls" className="h-16 mx-auto mb-4" />
           </Link>
           <CardTitle className="text-2xl">Create Parent Account</CardTitle>
           <CardDescription>
-            Join HairConnect to find the perfect stylist for your child
+            Join KanunCurls to find the perfect stylist for your child
           </CardDescription>
         </CardHeader>
 

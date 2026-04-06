@@ -178,7 +178,7 @@ const StylistSignup = () => {
       }
 
       toast({
-        title: "Welcome to HairConnect!",
+        title: "Welcome to KanunCurls!",
         description: "Your stylist profile has been created successfully.",
       });
 
@@ -268,7 +268,7 @@ const StylistSignup = () => {
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-8">
           <Link to="/">
-            <img src={logoImage} alt="HairConnect" className="h-16 mx-auto mb-4" />
+            <img src={logoImage} alt="KanunCurls" className="h-16 mx-auto mb-4" />
           </Link>
           <h1 className="text-3xl font-bold text-foreground mb-2">Join as a Stylist</h1>
           <p className="text-muted-foreground">

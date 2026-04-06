@@ -17,7 +17,7 @@ const WelcomeChatbot = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content: "Hi! 👋 Welcome to HairConnect! I'm here to help you find the perfect stylist for your child's textured hair. Are you a parent looking for a stylist, or a stylist interested in joining our platform?",
+      content: "Hi! 👋 Welcome to KanunCurls! I'm here to help you find the perfect stylist for your child's textured hair. Are you a parent looking for a stylist, or a stylist interested in joining our platform?",
     },
   ]);
   const [input, setInput] = useState("");
@@ -141,7 +141,7 @@ const WelcomeChatbot = () => {
             <div className="flex items-center gap-2">
               <MessageCircle className="h-5 w-5" />
               <div>
-                <h3 className="font-semibold">HairConnect Assistant</h3>
+                <h3 className="font-semibold">KanunCurls Assistant</h3>
                 <p className="text-xs opacity-90">Here to help you get started</p>
               </div>
             </div>

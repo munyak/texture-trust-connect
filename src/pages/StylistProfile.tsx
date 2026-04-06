@@ -81,9 +81,9 @@ const StylistProfile = () => {
             <span>Back to Search</span>
           </Link>
           <Link to="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
-            <img src={logo} alt="HairConnect" className="h-10 w-10" />
+            <img src={logo} alt="KanunCurls" className="h-10 w-10" />
             <span className="text-xl font-bold bg-gradient-warm bg-clip-text text-transparent">
-              HairConnect
+              KanunCurls
             </span>
           </Link>
         </div>
@@ -283,7 +283,7 @@ const StylistProfile = () => {
                     <div>
                       <p className="font-semibold text-foreground mb-1">Verified Stylist</p>
                       <p className="text-sm text-muted-foreground">
-                        Identity verified and approved by HairConnect
+                        Identity verified and approved by KanunCurls
                       </p>
                     </div>
                   </div>
